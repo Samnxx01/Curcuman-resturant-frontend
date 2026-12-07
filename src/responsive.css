@@ -1,0 +1,26 @@
+/* Capa responsive: móvil, tableta, monitor y televisor. Se carga después de App.css y solo ajusta (no redefine) el diseño. */
+
+/* ---------- Base fluida (todo está en rem: escalar la raíz escala la interfaz) ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Escala automática: 16px hasta 1600px de ancho y proporcional al ancho en pantallas grandes (TV). La escala parametrizada la reemplaza. */
+html { font-size: max(100%, 1vw); }
+body { overflow-x: hidden; padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+img, video, svg { max-width: 100%; }
+.contenido, .gestion, .card, .modal-body, .panel-grid > *, .usuarios-grid > *, .corp-grid > * { min-width: 0; }
+h1, h2, h3, p, label { overflow-wrap: anywhere; }
+td, th { overflow-wrap: break-word; }
+.titulo { overflow-wrap: break-word; }
+
+/* El diseño es automático por defecto (columnas flex/grid que se apilan solas, tablas con scroll, menú que envuelve).
+   Las medidas que dependen del ancho (puntos de quiebre, escala, anchos, modales a pantalla completa...) solo se aplican
+   si están parametrizadas en «Identidad corporativa → Responsive» (ver cssResponsive) y entonces prevalecen. */
+
+/* Pantallas táctiles: sin zoom automático en iOS al enfocar un campo (es una característica del dispositivo, no una medida). */
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+  .mas { width: 2.5rem; height: 2.5rem; }
+  .check input { width: 1.25rem; height: 1.25rem; min-height: 0; }
+  .site-header nav a { padding: .6rem 0; }
+}
+/* El KDS (pantalla de cocina, normalmente en TV) usa todo el ancho. */
+:root .contenido:has(.kds) { max-width: none; }

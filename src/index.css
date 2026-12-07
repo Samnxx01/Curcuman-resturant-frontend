@@ -1,0 +1,9 @@
+:root {
+  --bg: #161616; --surface: #202020; --surface-2: #2a2a2a; --text: #f4f1ea; --muted: #b8b2a4;
+  --gold: #d9a82e; --gold-soft: #f0c75e; --line: #4a3f22; --danger: #e5645a; --ok: #7fc98a;
+  --display: 'Oswald', 'Arial Narrow', Impact, sans-serif; --body: 'Lora', Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 1rem/1.55 var(--body); }
